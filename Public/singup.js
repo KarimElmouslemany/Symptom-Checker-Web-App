@@ -114,7 +114,7 @@ function handling_verification( // handles the verification of users input
   }
 }
 function error_handling(error, error_message) {
-  // used to displayed firebase errors in a users friendly way
+  // used to displayed errors in a users friendly way
   error_message.classList.remove("hidden");
   error_message.textContent = error;
 }
