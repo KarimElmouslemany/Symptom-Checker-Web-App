@@ -65,7 +65,7 @@ async function GetUser(Email, password) {
   let database_output = null;
   let hashed_passowrd_checker = null;
   try {
-    const query = `SELECT email,password FROM Users 
+    const query = `SELECT id,email,password FROM Users 
     WHERE email = $1;`;
     database_output = await client.query(query, [Email]);
     if (database_output.rowCount === 0) {
@@ -85,7 +85,8 @@ async function GetUser(Email, password) {
           "users password does not match hashpassword",
       };
     }
-    return { messageJSON: "", checker: true, debugger: "nothing to debuge" };
+    console.log("database output for rows: " , database_output.rows[0].id);
+    return { messageJSON: "", id:database_output.rows[0].id, checker: true, debugger: "nothing to debuge"};
     
   } catch (err) {
     console.log(err.message);
