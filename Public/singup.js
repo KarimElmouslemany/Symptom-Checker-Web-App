@@ -1,8 +1,4 @@
-// import { auth } from "../Firebase.js"; // Imports the auth from the  Firebase file it self
-// import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js"; // Imports the Firebase function used to sign in users with email and password
-
 const form = document.getElementById("signup_form"); // Gets the signup form from the HTML page
-
 form.addEventListener("submit", async (e) => {
   // Runs this function when the user submits the signup form
   e.preventDefault();
@@ -16,7 +12,7 @@ form.addEventListener("submit", async (e) => {
   ).value; // gets the id of confirm password input
   try {
     verification = handling_verification(
-      // checks for user has inputted the correct details
+      // checks for user has inputed the correct details
       email,
       password,
       error_message,
@@ -24,8 +20,6 @@ form.addEventListener("submit", async (e) => {
       confirm_password,
     );
     if (verification == true) {
-      // if verification came back correct send the users details to firebase
-      // await createUserWithEmailAndPassword(auth, email, password); // awaits for a response that users account has been created on the firebase system
       const response = await fetch("/singup", {
         method: "POST",
         headers: {
@@ -36,20 +30,23 @@ form.addEventListener("submit", async (e) => {
           password: password,
         }),
       });
-      // alert("Account created");
-      // window.location.href = "index.html"; // goes to the login page
-      await get_respones(response);
+      await get_respones(response,error_message);
     }
   } catch (err) {
-    error_handling(err, error_message); // function used to handle firebase errors so that it can be displayed in a user friendly way
+    console.log(err);
+   
   }
 });
-async function get_respones(response) {
+async function get_respones(response,error_message) {
   try {
     const data = await response.json();
-    alert(data.message);
-  } catch (errror) {
-    console.log(errror);
+    if(data.account_created == false){
+      error_handling(data.message, error_message); // function used to handle errors so that it can be displayed in a user friendly way
+    }else if(data.account_created == true){
+        alert(data.message);
+    }
+  } catch (error) {
+    console.log(error);
   }
 }
 function handling_verification( // handles the verification of users input
@@ -119,20 +116,5 @@ function handling_verification( // handles the verification of users input
 function error_handling(error, error_message) {
   // used to displayed firebase errors in a users friendly way
   error_message.classList.remove("hidden");
-  if (error.code == "auth/email-already-in-use") {
-    error_message.textContent =
-      "An account with this email already exists. Please log in instead.";
-  }
-  if (error.code == "auth/too-many-requests") {
-    error_message.textContent = "Too many attempts. Please try again later";
-  }
-  if (error.code == "auth/network-request-failed") {
-    error_message.textContent = "Network error. Please check your connection";
-  } else {
-    console.log("━━━━━━━━━━━━━━━━━━━━━━");
-    console.log("Error code:", error.code);
-    console.log("Error message:", error.message);
-    console.log("Full error object:", error);
-    console.log("━━━━━━━━━━━━━━━━━━━━━━");
-  }
+  error_message.textContent = error;
 }
