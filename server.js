@@ -26,7 +26,6 @@ app.post("/singup", async (req, res) => {
     req.body.password,
     "creat",
   );
-  console.log("this is inside server for singup", message.messageJSON);
   res.json({
     message: message.messageJSON,
     account_created: message.accout_created,
@@ -34,8 +33,6 @@ app.post("/singup", async (req, res) => {
 });
 app.post("/signin", async (req, res) => {
   let logos = null;
-  console.log("this is in the singin server side ", req.body.email);
-  console.log("this is from the singin server side ", req.body.password);
   logos = await database.main_database(
     req.body.email,
     req.body.password,
@@ -44,9 +41,7 @@ app.post("/signin", async (req, res) => {
   if (logos.checker === false) {
     // we do not create any sessions
     console.log("no session is created");
-    console.log("this is session" ,req.session);
   } else {
-    console.log("this is logos ", logos);
     req.session.UserID = logos.id;
     UserCookieSession = req.session.UserID;
   }
@@ -55,10 +50,8 @@ app.post("/signin", async (req, res) => {
 app.get("/auth", async (req, res) => {
   let place_holder = req.session;
   if (Object.hasOwn(place_holder, "UserID")) {
-    console.log("UserID exists");
     res.json({ checker: true });
   } else {
-    console.log("UserID does not exist ");
     res.json({ checker: false });
   }
 });
