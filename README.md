@@ -1,65 +1,85 @@
 # Symptom-Checker-Web-App
 
-A full-stack web application built with **HTML, Tailwind CSS and JavaScript**, featuring symptom information and an AI-powered chatbot that provides relevant guidance to users.
+A full-stack web application built with **HTML, Tailwind CSS and JavaScript** for the frontend and Node.js and Express.js for the backend. The application allows users to browse symptom information, assess symptom severity and receive guidance through an AI-powered chatbot.
 
-The application combines symptom information from the NHS and MedlinePlus, uses Firebase Authentication for user accounts, and integrates the Groq API to generate conversational responses.
+Symptom information is collected from the NHS and MedlinePlus, while the Groq API generates conversational responses using relevant healthcare data. User authentication is implemented using PostgreSQL for account storage and retrieval, bcrypt for secure password hashing, and express-session to manage login sessions.
 
 ## Live Application
 [View the Symptom Checker](https://symptom-checker-karim-22562295.onrender.com)
 
 ## ✨ Features
 
-User registration and login with Firebase Authentication
-Browse symptom information
-Retrieves symptom names from NHS data
-Retrieves symptom descriptions from MedlinePlus
-Cleans and stores symptom data in JSON
-AI-powered symptom chatbot
-Processes relevant symptom information before sending requests to the AI model
-Input validation for user accounts
-Weighted symptom scoring system
-Provides guidance based on symptom severity
-Deployed as a live web application
+- User registration and login
+- Browse symptom information
+- AI-powered symptom chatbot
+- Weighted symptom assessment system
+- Guidance based on symptom severity
+- Session-based authentication
 
 ## ⚙️ Technologies
 
-HTML
-CSS / Tailwind CSS
-JavaScript
-Node.js
-Express.js
-Firebase Authentication
-Groq API
-NHS API
-MedlinePlus API
-JSON
-Render
-Git / GitHub
+- HTML
+- CSS / Tailwind CSS
+- JavaScript
+- Node.js
+- Express.js
+- PostgreSQL
+- bcrypt 
+- express-session
+- Groq API
+- NHS API
+- MedlinePlus API
+- JSON
+- Render
+- Git / GitHub
 
 # ⚒️ How It Works
 
+**Symptom Data Collection**
+
 The application uses a Node.js script to retrieve symptom information from external healthcare APIs.
 
-Symptom names are collected from NHS data while descriptions are retrieved from MedlinePlus. The information is cleaned and stored in JSON so it can be used consistently throughout the application.
+Symptom names are collected from NHS API, while descriptions are retrieved from MedlinePlus API. The information is cleaned and stored in JSON so it can be used consistently throughout the application.
 
-The chatbot backend is built with Express.js. When a user enters a health-related message, the server identifies relevant symptom information and sends the appropriate context to an AI model through the Groq API.
+**AI Chatbot**
 
-The generated response is then returned to the frontend and displayed to the user.
+The chatbot is built using Express.js and separates user interface management, request routing and AI processing across three JavaScript files.
+
+When a user enters a message, the backend identifies relevant symptom information and provides it as context to the AI model through the Groq API. The generated response is then returned to the frontend and displayed to the user.
+
+**<ins>Key technical functionality:</ins>**
+
+- Conversation history: Maintains previous messages to provide context for ongoing conversations.
+
+- Symptom matching: Uses case-insensitive keyword matching to identify relevant symptom information from the JSON dataset.
+
+- Dynamic prompt construction: Combines symptom information, conversation history and system instructions to generate context-aware responses.
+
+- Prompt engineering: Defines instructions for natural conversation, UK-specific health guidance and appropriate medical safety boundaries.
+
+- Error handling: Provides fallback messages when chatbot requests fail.
 
 **Symptom Scoring:**
 
-The application also includes a weighted scoring system that evaluates user answers and symptom severity.
+The application includes a symptom assessment system that allows users to answer health-related questions covering six different areas of the body.
 
-The score is used to help guide users towards an appropriate next action based on the information provided.
+The assessment contains 21 questions and uses a weighted scoring approach, where answers are assigned numerical values according to the severity of the reported symptoms. This allows more serious symptoms to have a greater influence on the assessment outcome.
+
+The system evaluates the user's responses and calculates a score, which determines one of four recommended actions based on the reported symptoms.
+
+The purpose of this feature is to help users understand the potential urgency of their symptoms and provide guidance on what action to take next, rather than provide a medical diagnosis.
 
 **Authentication:**
 
-Firebase Authentication is used to provide:
+PostgreSQL, bcrypt and express-session are used to implement
+user authentication and account management, including:
 
-1. User registration
-2. User login
-3. Input validation
-4. Authentication management
+1. User registration and login
+2. User account storage and retrieval using PostgreSQL
+3. Secure password hashing and verification using bcrypt
+4. Input validation for user accounts
+5. User session management using express-session
+6. Authentication checks that redirect unauthenticated users to the login page
 
 ## Project Motivation
 
