@@ -7,14 +7,15 @@ form.addEventListener("submit", async (e) => {
   const email_for_validation = document.getElementById("login_username_input"); // Gets the actual email input element so HTML validation can be checked
   const password = document.getElementById("login_password_input").value; // Gets the password entered by the user
   const error_message = document.getElementById("error_display"); // Gets the error message area from the HTML page
+
+  verification = handling_verification(
+    email,
+    password,
+    error_message,
+    email_for_validation,
+  ); // checks for validation
+  console.log("verification is ", verification);
   try {
-    verification = handling_verification(
-      email,
-      password,
-      error_message,
-      email_for_validation,
-    ); // checks for validation
-    console.log("verification is ", verification);
     if (verification == true) {
       const response = await fetch("/signin", {
         method: "POST",
@@ -31,16 +32,17 @@ form.addEventListener("submit", async (e) => {
       if (error.checker === false) {
         error_handling(error.message, error_message);
       } else {
-        alert("welcome");
-        console.log("checkker is this: " ,error.checker);
+     
+        console.log("checkker is this: ", error.checker);
         console.log("message from error: ", error.message);
+
         window.location.href = "main.html";
       }
     } else {
       console.log("the error came from handling_verification function");
     }
   } catch (error) {
-    console.log("the catch " ,error);
+    console.log("the catch ", error);
   }
 });
 
@@ -84,4 +86,3 @@ function error_handling(error, error_message) {
   error_message.classList.remove("hidden");
   error_message.textContent = error;
 }
-
