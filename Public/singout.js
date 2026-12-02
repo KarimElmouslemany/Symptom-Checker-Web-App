@@ -20,6 +20,6 @@ async function signout() {
     
   } catch (err) {
     console.error("Sign out failed:", err);
-    alert("Something went wrong signing out. Please try again.");
+    alert("Something went wrong with signing out. Please try again.");
   }
 }

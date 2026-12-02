@@ -6,9 +6,9 @@ async function checker() {
     console.log("this is data checker " , data.checker);
     if(data.checker != true){
       window.location.href = "index.html";
-      alert("user is not valid and is not welcome in here");
+      console.log("user is not valid and is not welcome in here");
     }else{
-      alert("user is valid and is allowed in ");
+      console.log("user is valid and is allowed in ");
     }
   } catch (error) {
     console.log(error);
